@@ -1,0 +1,54 @@
+
+==============================================================================
+1. STORAGE DIRECTORY (ciphertext files)
+==============================================================================
+3 files found in C:\Users\User\Downloads\IS project\IS project\instance\storage
+  33b34602cc2470236a83dec1fb4dd74d.enc      83 bytes  entropy=6.02 bits/byte (94% of the maximum for this length)  head=6df1395694c9e8893e45450b504e50ab
+  555db1e3f437ccceefe894f7b72d6bc6.enc      76 bytes  entropy=6.02 bits/byte (96% of the maximum for this length)  head=44d0c80d21c54d0e2efddd3ed43a6a20
+  f9288042b7ec38d68da330e74606f4cc.enc     111 bytes  entropy=6.49 bits/byte (96% of the maximum for this length)  head=a0400825f95bbfd37c1723d6065d7197
+  -> Random file names: no link to owner, title or document id.
+  -> Byte distribution is as uniform as random data of the same length; no file magic numbers
+     (PDF/DOCX/PNG headers) and no readable text. The 12-byte nonce + 16-byte tag add 28 bytes.
+
+==============================================================================
+2. DATABASE - what IS visible (metadata exposure)
+==============================================================================
+  user admin    role=admin created=2026-12-01T16:35:40+00:00  hash=$argon2id$v=19$m=65536,t=3,p=4$yr96voO...
+  user alice    role=user  created=2026-12-01T16:35:41+00:00  hash=$argon2id$v=19$m=65536,t=3,p=4$2szRgxh...
+  user bob      role=user  created=2026-12-01T16:35:42+00:00  hash=$argon2id$v=19$m=65536,t=3,p=4$KOF2+NU...
+  user carol    role=user  created=2026-12-01T16:35:42+00:00  hash=$argon2id$v=19$m=65536,t=3,p=4$nj5YX6w...
+
+  doc 4cdef747-6c18-4d85-b7e0-60196190c1c1  owner=alice  v1  ~48 bytes  updated=2026-12-01T16:35:43+00:00  meta_blob=200 bytes (encrypted)
+  doc baba54b6-c4e7-4dac-a2f5-1a580c14e561  owner=alice  v2  ~83 bytes  updated=2026-12-01T16:36:04+00:00  meta_blob=210 bytes (encrypted)
+  doc 22416c21-b580-431a-9977-74bd00fa6093  owner=alice  v1  ~55 bytes  updated=2026-12-01T16:35:43+00:00  meta_blob=193 bytes (encrypted)
+
+  share 22416c21... -> bob as editor (expires None)
+  -> LEAKS: usernames, roles, who-owns/shares-with-whom graph, approximate sizes, timestamps,
+     version counts and the audit trail (actions + document ids; never names or contents).
+
+==============================================================================
+3. DATABASE - what is NOT visible
+==============================================================================
+  search raw DB file for b'CONFIDENTIAL' : not found
+  search raw DB file for b'salary'       : not found
+  search raw DB file for b'Salary'       : not found
+  search raw DB file for b'merger'       : not found
+  search raw DB file for b'Merger'       : not found
+  search raw DB file for b'.csv'         : not found
+  search raw DB file for b'.txt'         : not found
+  search raw DB file for b'handbook'     : not found
+  private keys parseable without password: 0/4  (all are AES-GCM encrypted)
+  password hashes are Argon2id (64 MiB, t=3): offline guessing is slow and per-user salted.
+  wrapped document keys need a user's RSA private key, which needs that user's password.
+
+==============================================================================
+4. ATTEMPT: brute-force one user's key with a small dictionary
+==============================================================================
+  'password': wrong (GCM tag rejects)
+  '123456789012': wrong (GCM tag rejects)
+  'letmein-please': wrong (GCM tag rejects)
+  'qwerty-qwerty': wrong (GCM tag rejects)
+  'alicealicealice': wrong (GCM tag rejects)
+
+CONCLUSION: storage + DB theft yields metadata only; contents, titles and filenames stay confidential
+unless the attacker also obtains a user's password/recovery code or the live server's memory.

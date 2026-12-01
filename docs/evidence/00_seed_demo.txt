@@ -1,0 +1,10 @@
+Demo accounts (controlled test data):
+  admin  / Orchid#Lantern-71  role=admin  recovery=KVEO-6U22-IMGP-PYG2-V4AW-6O56
+  alice  / Maple#River-2026   role=user   recovery=XJ6R-SBQQ-4BBM-QH27-M3SQ-5CF3
+  bob    / Copper#Falcon-88   role=user   recovery=VNVB-HOMY-OCFD-NWJH-EI4I-TBXN
+  carol  / Velvet#Harbor-45   role=user   recovery=F32B-XRRX-U3AA-EOGP-CTBD-B4HP
+
+alice owns 3 documents; 'Team Handbook' shared with bob (editor), 'Merger Plan' shared with bob (viewer). carol has no access to anything.
+  4cdef747-6c18-4d85-b7e0-60196190c1c1  Q4 Salary Review
+  baba54b6-c4e7-4dac-a2f5-1a580c14e561  Merger Plan (Confidential)
+  22416c21-b580-431a-9977-74bd00fa6093  Team Handbook

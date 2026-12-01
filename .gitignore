@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# runtime data: database, encrypted storage and server secrets are never committed
+instance/
+*.sqlite3
+*.key
+# submission archive: built from this repository, so not kept inside it
+SDMS_source.zip
